@@ -1,12 +1,20 @@
 import Header from "../components/Header"
 import "./HomePage.css"
 import '../../starting-code/data/products'
-// import { useState } from "react"
+
 import { products } from "../../starting-code/data/products"
 
 
 const HomePage = () => {
-     // const [productsData, setProductsData] = useState(products)
+
+     fetch('http://localhost:3000/api/products')
+          .then((res) => {
+               return res.json();
+          }).then((data) => {
+               console.log(data);
+          })
+
+
      return (
           <>
                <title>Ecommerce Project</title>
