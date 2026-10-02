@@ -1,3 +1,4 @@
+ import axios from 'axios'
 import Header from "../components/Header"
 import "./HomePage.css"
 import '../../starting-code/data/products'
@@ -5,13 +6,14 @@ import '../../starting-code/data/products'
 import { products } from "../../starting-code/data/products"
 
 
+
 const HomePage = () => {
 
-     fetch('http://localhost:3000/api/products')
+     axios.get('http://localhost:3000/api/products')
           .then((res) => {
-               return res.json();
-          }).then((data) => {
-               console.log(data);
+               console.log(res.data);
+               
+               
           })
 
 
