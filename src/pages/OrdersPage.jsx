@@ -6,7 +6,7 @@ const OrdersPage = () => {
           <>
                <title>Orders</title>
               
-               <Header />
+               <Header  />
                <div className="orders-page">
                     <div className="page-title">Your Orders</div>
 

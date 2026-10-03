@@ -6,23 +6,16 @@ import { useEffect, useState } from 'react'
 
 
 
-const HomePage = () => {
+const HomePage = ({cartItems}) => {
      const [products, setProducts] = useState([])
-     const [cartItems, setCartItems] = useState([])
+     
 
      useEffect(() => {
 
-          axios.get('http://localhost:3000/api/products')
+          axios.get('/api/products')
                .then((res) => {
                     setProducts(res.data);
                });
-
-          axios.get('http://localhost:3000/api/cart-items')
-               .then((res) => {
-                    setCartItems(res.data);
-
-               })
-
      }, [])
 
      return (
