@@ -5,7 +5,7 @@ const Header = ({ cartItems }) => {
 
      let totalQuantity = 0;
      cartItems.forEach((item) => {
-          totalQuantity = totalQuantity+ item.quantity
+          totalQuantity = totalQuantity + item.quantity
      })
 
      return (
