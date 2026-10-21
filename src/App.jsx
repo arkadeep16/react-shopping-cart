@@ -11,11 +11,11 @@ function App() {
   const [cartItems, setCartItems] = useState([])
 
   useEffect(() => {
-    axios.get('/api/cart-items?expand=product')
-      .then((res) => {
-        setCartItems(res.data);
-
-      })
+    const fetchAppdata = async () => {
+      const res = await axios.get('/api/cart-items?expand=product')
+      setCartItems(res.data);
+    }
+    fetchAppdata()
   }, [])
 
   return (

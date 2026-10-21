@@ -6,16 +6,17 @@ import { useEffect, useState } from 'react'
 import ProductsGrid from './productsGrid'
 
 
-const HomePage = ({cartItems}) => {
+const HomePage = ({ cartItems }) => {
      const [products, setProducts] = useState([])
-     
+
 
      useEffect(() => {
+          const fetchHomeData = async () => {
+               const res = await axios.get('/api/products')
+               setProducts(res.data);
+          }
+          fetchHomeData()
 
-          axios.get('/api/products')
-               .then((res) => {
-                    setProducts(res.data);
-               });
      }, [])
 
      return (
@@ -24,7 +25,7 @@ const HomePage = ({cartItems}) => {
                <Header cartItems={cartItems} />
 
                <div className="home-page">
-                  <ProductsGrid products={products} />
+                    <ProductsGrid products={products} />
                </div>
           </>
      )
