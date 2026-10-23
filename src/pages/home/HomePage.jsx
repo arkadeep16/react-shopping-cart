@@ -3,10 +3,10 @@ import Header from '../../components/Header'
 import "./HomePage.css"
 import '../../../starting-code/data/products'
 import { useEffect, useState } from 'react'
-import ProductsGrid from './productsGrid'
+import ProductsGrid from './ProductsGrid'
 
 
-const HomePage = ({ cartItems }) => {
+const HomePage = ({ cartItems, loadCart }) => {
      const [products, setProducts] = useState([])
 
 
@@ -25,7 +25,7 @@ const HomePage = ({ cartItems }) => {
                <Header cartItems={cartItems} />
 
                <div className="home-page">
-                    <ProductsGrid products={products} />
+                    <ProductsGrid products={products} loadCart={loadCart} />
                </div>
           </>
      )

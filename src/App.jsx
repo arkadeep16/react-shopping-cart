@@ -10,18 +10,19 @@ import { useEffect, useState } from 'react'
 function App() {
   const [cartItems, setCartItems] = useState([])
 
+  const loadCart = async () => {
+    const res = await axios.get('/api/cart-items?expand=product')
+    setCartItems(res.data);
+  }
+
   useEffect(() => {
-    const fetchAppdata = async () => {
-      const res = await axios.get('/api/cart-items?expand=product')
-      setCartItems(res.data);
-    }
-    fetchAppdata()
+    loadCart()
   }, [])
 
   return (
     <>
       <Routes>
-        <Route path='/' element={<HomePage cartItems={cartItems} />}></Route>
+        <Route path='/' element={<HomePage cartItems={cartItems} loadCart={loadCart} />}></Route>
         <Route path='/checkout' element={<CheckoutPage cartItems={cartItems} />}></Route>
         <Route path='/orders' element={<OrdersPage cartItems={cartItems} />}></Route>
         <Route path='/tracking' element={<TrackingPage />}></Route>
