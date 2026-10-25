@@ -1,6 +1,7 @@
 import { formatMoney } from "../../utils/money"
 import dayjs from "dayjs"
 import DeliveryOptions from "./DeliveryOptions"
+import axios from "axios"
 
 const OrderSummery = ({ deliverOptions, cartItems, loadcart }) => {
     return (
@@ -11,8 +12,15 @@ const OrderSummery = ({ deliverOptions, cartItems, loadcart }) => {
                         const selectedDeliveryOption = deliverOptions.find((deliverOption) => {
                             return deliverOption.id === cartItem.deliveryOptionId
                         })
+
+                        const deleteItem = async () => {
+
+                            await axios.delete(`/api/cart-items/${cartItem.productId}`)
+                            await loadcart();
+
+                        }
                         return (
-                            <div key={cartItem.productId} className="cart-item-container">
+                            <div key={cartItem.productId} className="cart-item-container" >
                                 <div className="delivery-date">
                                     Delivery date: {dayjs(selectedDeliveryOption.estimatedDeliveryTimeMs).format('dddd, MMMM D')}
                                 </div>
@@ -35,7 +43,7 @@ const OrderSummery = ({ deliverOptions, cartItems, loadcart }) => {
                                             <span className="update-quantity-link link-primary">
                                                 Update
                                             </span>
-                                            <span className="delete-quantity-link link-primary">
+                                            <span className="delete-quantity-link link-primary" onClick={deleteItem}>
                                                 Delete
                                             </span>
                                         </div>
@@ -49,7 +57,7 @@ const OrderSummery = ({ deliverOptions, cartItems, loadcart }) => {
                 }
 
 
-            </div>
+            </div >
         </>
     )
 }
