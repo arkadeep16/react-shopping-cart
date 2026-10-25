@@ -35,7 +35,7 @@ const CheckoutPage = ({ cartItems, loadCart }) => {
 
                     <div className="checkout-grid">
                          <OrderSummery cartItems={cartItems} deliverOptions={deliverOptions} loadcart={loadCart} />
-                         <PaymentSummery paymentSummery={paymentSummery} />
+                         <PaymentSummery paymentSummery={paymentSummery} loadcart={loadCart} />
 
                     </div>
                </div>
