@@ -7,7 +7,7 @@ import CheckoutHeader from '../../components/CheckoutHeader'
 import { useEffect, useState } from 'react'
 
 
-const CheckoutPage = ({ cartItems }) => {
+const CheckoutPage = ({ cartItems, loadCart }) => {
 
      const [deliverOptions, setDeliveryOptions] = useState([])
      const [paymentSummery, setPaymentSummery] = useState(null)
@@ -23,7 +23,7 @@ const CheckoutPage = ({ cartItems }) => {
 
           fetchCheckoutData()
 
-     }, [])
+     }, [cartItems])
 
      return (
           <>
@@ -34,7 +34,7 @@ const CheckoutPage = ({ cartItems }) => {
                     <div className="page-title">Review your order</div>
 
                     <div className="checkout-grid">
-                         <OrderSummery cartItems={cartItems} deliverOptions={deliverOptions} />
+                         <OrderSummery cartItems={cartItems} deliverOptions={deliverOptions} loadcart={loadCart} />
                          <PaymentSummery paymentSummery={paymentSummery} />
 
                     </div>

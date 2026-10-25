@@ -2,7 +2,7 @@ import { formatMoney } from "../../utils/money"
 import dayjs from "dayjs"
 import DeliveryOptions from "./DeliveryOptions"
 
-const OrderSummery = ({ deliverOptions, cartItems }) => {
+const OrderSummery = ({ deliverOptions, cartItems, loadcart }) => {
     return (
         <>
             <div className="order-summary">
@@ -40,7 +40,7 @@ const OrderSummery = ({ deliverOptions, cartItems }) => {
                                             </span>
                                         </div>
                                     </div>
-                                    <DeliveryOptions deliverOptions={deliverOptions} cartItem={cartItem} />
+                                    <DeliveryOptions deliverOptions={deliverOptions} cartItem={cartItem} loadcart={loadcart} />
 
                                 </div>
                             </div>
