@@ -11,7 +11,6 @@ const OrdersGrid = ({orders}) => {
                 {
                     orders.map((orderItem) => {
                         return (
-                            <>
                                 <div key={orderItem.id} className="order-container">
 
                                     <div className="order-header">
@@ -38,7 +37,7 @@ const OrdersGrid = ({orders}) => {
                                         {
                                             orderItem.products.map((item) => {
                                                 return (
-                                                    <Fragment key={item.id}>
+                                                    <Fragment key={item.productId}>
                                                         <div className="product-image-container">
                                                             <img src={item.product.image} />
                                                         </div>
@@ -60,10 +59,11 @@ const OrdersGrid = ({orders}) => {
                                                         </div>
 
                                                         <div className="product-actions">
-                                                            <Link to="/tracking">
-                                                                <button className="track-package-button button-secondary">
-                                                                    Track package
-                                                                </button>
+                                                            <Link
+                                                                className="track-package-button button-secondary"
+                                                                to={`/tracking/${orderItem.id}/${item.productId}`}
+                                                            >
+                                                                Track package
                                                             </Link>
                                                         </div>
 
@@ -75,7 +75,6 @@ const OrdersGrid = ({orders}) => {
 
                                     </div>
                                 </div>
-                            </>
                         )
                     })
                 }

@@ -73,6 +73,28 @@
   cursor: pointer;
 }
 
+.checkout-header .checkout-loading-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.checkout-header .checkout-spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgb(210, 210, 210);
+  border-top-color: rgb(25, 135, 84);
+  border-radius: 50%;
+  animation: checkout-spin 0.8s linear infinite;
+}
+
+@keyframes checkout-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @media (max-width: 1000px) {
   .checkout-header .checkout-header-middle-section {
     font-size: 20px;

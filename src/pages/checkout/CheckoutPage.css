@@ -20,6 +20,45 @@
   margin-bottom: 18px;
 }
 
+.checkout-page .checkout-state {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 100px;
+  padding: 18px;
+  border: 1px solid rgb(222, 222, 222);
+  border-radius: 4px;
+}
+
+.checkout-page .checkout-state .checkout-spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  border: 3px solid rgb(210, 210, 210);
+  border-top-color: rgb(25, 135, 84);
+  border-radius: 50%;
+  animation: checkout-spin 0.8s linear infinite;
+}
+
+.checkout-page .empty-cart,
+.checkout-page .checkout-error {
+  align-items: flex-start;
+  flex-direction: column;
+}
+
+.checkout-page .empty-cart h2,
+.checkout-page .empty-cart p {
+  margin: 0;
+}
+
+.checkout-page .continue-shopping-button {
+  display: inline-block;
+  padding: 10px 16px;
+  color: white;
+  text-decoration: none;
+}
+
 .checkout-page .checkout-grid {
   display: grid;
   /* Here, 1fr means the first column will take

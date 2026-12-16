@@ -1,7 +1,9 @@
 import { Link } from "react-router"
 import "./checkout-header.css"
 
-const CheckoutHeader = () => {
+const CheckoutHeader = ({ cartItems, cartLoading }) => {
+     const totalItems = cartItems.reduce((total, item) => total + item.quantity, 0)
+
      return (
           <>
                <div className="checkout-header">
@@ -14,8 +16,18 @@ const CheckoutHeader = () => {
                          </div>
 
                          <div className="checkout-header-middle-section">
-                              Checkout (<Link className="return-to-home-link"
-                                   to="/">3 items</Link>)
+                              Checkout (
+                              <Link className="return-to-home-link" to="/" aria-live="polite">
+                                   {cartLoading ? (
+                                        <span className="checkout-loading-label">
+                                             <span className="checkout-spinner" aria-hidden="true" />
+                                             Loading cart
+                                        </span>
+                                   ) : (
+                                        `${totalItems} ${totalItems === 1 ? "item" : "items"}`
+                                   )}
+                              </Link>
+                              )
                          </div>
 
                          <div className="checkout-header-right-section">

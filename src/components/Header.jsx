@@ -1,12 +1,18 @@
 import "./header.css";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 
-const Header = ({ cartItems }) => {
+const Header = ({ cartItems, searchQuery, onSearchQueryChange }) => {
+     const navigate = useNavigate()
 
      let totalQuantity = 0;
      cartItems.forEach((item) => {
           totalQuantity = totalQuantity + item.quantity
      })
+
+     const submitSearch = (event) => {
+          event.preventDefault()
+          navigate('/')
+     }
 
      return (
           <>
@@ -20,13 +26,20 @@ const Header = ({ cartItems }) => {
                          </Link>
                     </div>
 
-                    <div className="middle-section">
-                         <input className="search-bar" type="text" placeholder="Search" />
+                    <form className="middle-section" onSubmit={submitSearch}>
+                         <input
+                              className="search-bar"
+                              type="search"
+                              placeholder="Search products"
+                              aria-label="Search products"
+                              value={searchQuery}
+                              onChange={(event) => onSearchQueryChange(event.target.value)}
+                         />
 
-                         <button className="search-button">
+                         <button className="search-button" type="submit" aria-label="Submit product search">
                               <img className="search-icon" src="images/icons/search-icon.png" />
                          </button>
-                    </div>
+                    </form>
 
                     <div className="right-section">
                          <Link className="orders-link header-link" to="/orders">

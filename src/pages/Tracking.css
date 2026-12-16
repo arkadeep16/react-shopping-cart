@@ -47,6 +47,16 @@
   color: rgb(25, 135, 84);
 }
 
+.tracking-page .completed-status {
+  color: rgb(25, 135, 84);
+}
+
+.tracking-page .tracking-note {
+  margin-top: 12px;
+  color: rgb(100, 100, 100);
+  font-size: 14px;
+}
+
 @media (max-width: 575px) {
   .tracking-page .progress-labels-container {
     font-size: 16px;

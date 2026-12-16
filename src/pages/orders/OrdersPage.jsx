@@ -5,7 +5,7 @@ import Header from '../../components/Header';
 import './OrdersPage.css';
 
 
-const OrdersPage = ({ cartItems }) => {
+const OrdersPage = ({ cartItems, searchQuery, onSearchQueryChange }) => {
      const [orders, setOrders] = useState([])
      useEffect(() => {
           const fetchOrdersData = async () => {
@@ -20,7 +20,7 @@ const OrdersPage = ({ cartItems }) => {
           <>
                <title>Orders</title>
 
-               <Header cartItems={cartItems} />
+               <Header cartItems={cartItems} searchQuery={searchQuery} onSearchQueryChange={onSearchQueryChange} />
                <div className="orders-page">
                     <div className="page-title">Your Orders</div>
 

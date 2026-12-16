@@ -1,16 +1,34 @@
-# React + Vite
+# React Shopping Cart
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A full-stack demo store built with React, Vite, Express, Sequelize, and SQLite.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Browse products and add them to a persistent cart.
+- Search product names and keywords; filter by category and sort by price or rating.
+- Review delivery options, checkout, and view placed orders.
+- Track a selected product in an order using its estimated delivery date. Tracking progress is simulated from the order and ETA; it does not connect to a carrier.
+- Run focused tests for product filtering and estimated tracking progress.
 
-## React Compiler
+## Run locally
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Use Node.js 22 or newer. Start the API and frontend in separate terminals:
 
-## Expanding the ESLint configuration
+```sh
+cd ecommerce-backend
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```sh
+npm install
+npm run dev
+```
+
+The frontend runs on the Vite development server and proxies `/api` requests to the backend on port 3000.
+
+## Tests
+
+```sh
+npm test
+```
