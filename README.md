@@ -32,3 +32,17 @@ The frontend runs on the Vite development server and proxies `/api` requests to 
 ```sh
 npm test
 ```
+
+## Screenshots
+
+### Home
+![Home page](home.jpg)
+
+### Checkout
+![Checkout page](checkout.jpg)
+
+### Orders
+![Orders page](orders.jpg)
+
+### Tracking
+![Tracking page](tracking.jpg)
